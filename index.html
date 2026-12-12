@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Judul Website Kamu</title>
+  <title>Profil - [Nama Kamu]</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -11,6 +11,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -24,147 +25,202 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    header {
-      padding: 1.2rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    main {
-      flex: 1;
-      max-width: 900px;
-      width: 100%;
+    .container {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
-      text-align: center;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.96rem;
       margin-bottom: 1rem;
     }
 
-    p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2rem;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .btn {
-      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
       background: var(--accent);
       color: #0f172a;
-      font-weight: 600;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
     }
 
     .btn:hover {
-      opacity: 0.9;
+      opacity: 0.88;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
-      margin-top: 3.5rem;
-      text-align: left;
+      gap: 1rem;
     }
 
     .card {
       background: var(--card);
-      padding: 1.5rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
     }
 
-    .card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
     }
 
     .card p {
-      margin: 0;
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     footer {
       text-align: center;
-      padding: 1.5rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      margin-top: 2.5rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="#" class="logo">BrandKamu</a>
-    <nav>
-      <a href="#fitur">Fitur</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
-  </header>
-
-  <main>
-    <h1>Halo, Selamat Datang!</h1>
-    <p>Ini starter template halaman web yang siap diutak-atik. Tinggal ganti teks, warna, atau tambahin section sesuai kebutuhanmu.</p>
-    <button class="btn" id="ctaBtn">Klik Aku</button>
-
-    <section id="fitur" class="grid">
-      <div class="card">
-        <h2>Cepat & Ringan</h2>
-        <p>Tanpa dependensi berat, langsung jalan di HP maupun desktop.</p>
+  <div class="container">
+    <header class="hero">
+      <div class="avatar">NK</div>
+      <div class="hero-info">
+        <span class="tag">[Peran / Status Kamu]</span>
+        <h1>[Nama Lengkap Kamu]</h1>
+        <p class="bio">
+          Halo! Aku [Nama Kamu], berdomisili di [Kota Kamu]. Suka ngulik [bidang/hobi kamu] dan bikin sesuatu yang rapi serta kepakai.
+        </p>
+        <div class="actions">
+          <a href="mailto:[email@kamu.com]" class="btn btn-primary">Hubungi Aku</a>
+          <a href="#proyek" class="btn btn-secondary">Lihat Proyek</a>
+        </div>
       </div>
-      <div class="card">
-        <h2>Mudah Diubah</h2>
-        <p>Warna utama diatur lewat variabel CSS di bagian atas.</p>
-      </div>
-      <div class="card">
-        <h2>Siap Dikembangkan</h2>
-        <p>Cocok buat landing page, portofolio, atau halaman awal proyek.</p>
+    </header>
+
+    <section>
+      <h2>Keahlian & Minat</h2>
+      <div class="skills">
+        <span class="chip">[Skill / Minat 1]</span>
+        <span class="chip">[Skill / Minat 2]</span>
+        <span class="chip">[Skill / Minat 3]</span>
+        <span class="chip">[Skill / Minat 4]</span>
       </div>
     </section>
-  </main>
 
-  <footer id="kontak">
-    © <span id="year"></span> BrandKamu. Dibuat santai.
-  </footer>
+    <section id="proyek">
+      <h2>Proyek / Aktivitas Terbaru</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>[Nama Proyek 1]</h3>
+          <p>[Deskripsi singkat proyek atau aktivitas yang lagi kamu kerjain.]</p>
+        </article>
+        <article class="card">
+          <h3>[Nama Proyek 2]</h3>
+          <p>[Deskripsi singkat proyek atau aktivitas lainnya.]</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Dibuat oleh [Nama Kamu] • <span id="year"></span>
+    </footer>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('ctaBtn').addEventListener('click', () => {
-      alert('Tombolnya jalan! Sekarang tinggal arahin mau ngapain.');
-    });
   </script>
 </body>
 </html>
