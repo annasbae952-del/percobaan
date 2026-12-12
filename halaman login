@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - BrandKamu</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --input-bg: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+      --error: #f87171;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .toggle-pw:hover {
+      color: var(--text);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    .msg {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      min-height: 1.2rem;
+    }
+
+    .msg.error { color: var(--error); }
+    .msg.success { color: var(--success); }
+
+    .footer-text {
+      margin-top: 1.4rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand">BrandKamu</div>
+    <h1>Masuk Akun</h1>
+    <p class="subtitle">Silakan masukkan email dan kata sandi kamu.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="••••••••" required />
+          <button type="button" class="toggle-pw" id="togglePw">Lihat</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" />
+          Ingat saya
+        </label>
+        <a href="#lupa-sandi">Lupa sandi?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">Masuk</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <p class="footer-text">
+      Belum punya akun? <a href="#daftar">Daftar dulu</a>
+    </p>
+  </div>
+
+  <script>
+    const pwInput = document.getElementById('password');
+    const togglePw = document.getElementById('togglePw');
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+
+    togglePw.addEventListener('click', () => {
+      const isHidden = pwInput.type === 'password';
+      pwInput.type = isHidden ? 'text' : 'password';
+      togglePw.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = pwInput.value;
+
+      msg.className = 'msg';
+      if (!email || !email.includes('@')) {
+        msg.textContent = 'Masukkan alamat email yang valid dulu.';
+        msg.classList.add('error');
+        return;
+      }
+      if (password.length < 6) {
+        msg.textContent = 'Kata sandi minimal 6 karakter.';
+        msg.classList.add('error');
+        return;
+      }
+
+      msg.textContent = 'Form valid! Tinggal sambungin ke backend/API autentikasimu.';
+      msg.classList.add('success');
+    });
+  </script>
+</body>
+</html>
